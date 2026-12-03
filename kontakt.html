@@ -25,12 +25,12 @@
 <nav><a href="index.html">Übersicht</a></nav>
 <h1>Kontakt</h1>
 <p class="muted">Fragen, Probleme oder Ideen? Schreib uns hier, wir antworten per E-Mail.</p>
-<form class="card" id="f" action="https://formsubmit.co/mhd.app.feedback@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Kontaktformular Webseite">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" id="next" value="">
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<form class="card" id="f" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="da7daec9-ee28-4b5a-9b27-dea5148358e0">
+<input type="hidden" name="subject" value="Kontaktformular Webseite">
+<input type="hidden" name="from_name" value="Kontaktformular">
+<input type="hidden" name="redirect" id="next" value="">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <label for="app">Worum geht es?</label>
 <select id="app" name="App"><option>Allgemein</option><option>Kündigungswecker</option><option>Garantie-Safe</option><option>Zählerbuch</option><option>Geschenkeplaner</option><option>Vorsätze</option><option>Wichteln</option></select>
 <label for="name">Name (freiwillig)</label>
@@ -40,7 +40,7 @@
 <label for="msg">Nachricht</label>
 <textarea id="msg" name="Nachricht" rows="6" required></textarea>
 <button type="submit">Absenden</button>
-<p class="muted">Mit dem Absenden wird deine Nachricht über den Dienst FormSubmit an uns weitergeleitet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+<p class="muted">Mit dem Absenden wird deine Nachricht über den Dienst Web3Forms an uns weitergeleitet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 </form>
 <p class="muted">Lieber per E-Mail? <a href="mailto:mhd.app.feedback@gmail.com">mhd.app.feedback@gmail.com</a></p>
 <script>
