@@ -29,7 +29,6 @@
 <input type="hidden" name="access_key" value="da7daec9-ee28-4b5a-9b27-dea5148358e0">
 <input type="hidden" name="subject" value="Kontaktformular Webseite">
 <input type="hidden" name="from_name" value="Kontaktformular">
-<input type="hidden" name="redirect" id="next" value="">
 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <label for="app">Worum geht es?</label>
 <select id="app" name="App"><option>Allgemein</option><option>Kündigungswecker</option><option>Garantie-Safe</option><option>Zählerbuch</option><option>Geschenkeplaner</option><option>Vorsätze</option><option>Wichteln</option></select>
@@ -39,14 +38,34 @@
 <input id="email" name="email" type="email" required autocomplete="email">
 <label for="msg">Nachricht</label>
 <textarea id="msg" name="Nachricht" rows="6" required></textarea>
-<button type="submit">Absenden</button>
+<button type="submit" id="send">Absenden</button>
+<p id="status" role="status" style="font-weight:600"></p>
 <p class="muted">Mit dem Absenden wird deine Nachricht über den Dienst Web3Forms an uns weitergeleitet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 </form>
 <p class="muted">Lieber per E-Mail? <a href="mailto:mhd.app.feedback@gmail.com">mhd.app.feedback@gmail.com</a></p>
 <script>
-  document.getElementById('next').value = new URL('kontakt-danke.html', location.href).href;
+  var f = document.getElementById('f');
+  var st = document.getElementById('status');
+  var btn = document.getElementById('send');
   var a = new URLSearchParams(location.search).get('app');
   if (a) document.getElementById('app').value = a;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    st.textContent = 'Wird gesendet …';
+    fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.success) throw new Error(j.message);
+        f.reset();
+        if (a) document.getElementById('app').value = a;
+        st.textContent = 'Danke! Deine Nachricht ist angekommen. Wir melden uns per E-Mail.';
+      })
+      .catch(function () {
+        st.textContent = 'Das hat leider nicht geklappt. Bitte schreib uns per E-Mail.';
+      })
+      .finally(function () { btn.disabled = false; });
+  });
 </script>
 </main></body>
 </html>
