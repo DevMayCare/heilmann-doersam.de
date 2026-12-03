@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1b1f24; --muted:#646b73; --link:#1f5fd1; --border:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111316; --card:#1c1f24; --text:#f1f2f4; --muted:#9aa1aa; --link:#6c9eff; --border:#2c3037; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.05rem; margin:28px 0 6px; }
+  p, li { margin:6px 0; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-top:16px; }
+  a { color:var(--link); }
+  nav { margin-bottom:20px; font-size:.95rem; }
+  label { display:block; font-weight:600; margin:14px 0 4px; }
+  input, select, textarea { box-sizing:border-box; width:100%; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  button { margin-top:18px; width:100%; font:inherit; font-weight:600; color:#fff; background:var(--link); border:0; border-radius:12px; padding:12px; cursor:pointer; }
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">Übersicht</a></nav>
+<h1>Kontakt</h1>
+<p class="muted">Fragen, Probleme oder Ideen? Schreib uns hier, wir antworten per E-Mail.</p>
+<form class="card" id="f" action="https://formsubmit.co/mhd.app.feedback@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Kontaktformular Webseite">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" id="next" value="">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<label for="app">Worum geht es?</label>
+<select id="app" name="App"><option>Allgemein</option><option>Kündigungswecker</option><option>Garantie-Safe</option><option>Zählerbuch</option><option>Geschenkeplaner</option><option>Vorsätze</option><option>Wichteln</option></select>
+<label for="name">Name (freiwillig)</label>
+<input id="name" name="Name" autocomplete="name">
+<label for="email">Deine E-Mail-Adresse</label>
+<input id="email" name="email" type="email" required autocomplete="email">
+<label for="msg">Nachricht</label>
+<textarea id="msg" name="Nachricht" rows="6" required></textarea>
+<button type="submit">Absenden</button>
+<p class="muted">Mit dem Absenden wird deine Nachricht über den Dienst FormSubmit an uns weitergeleitet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+</form>
+<p class="muted">Lieber per E-Mail? <a href="mailto:mhd.app.feedback@gmail.com">mhd.app.feedback@gmail.com</a></p>
+<script>
+  document.getElementById('next').value = new URL('kontakt-danke.html', location.href).href;
+  var a = new URLSearchParams(location.search).get('app');
+  if (a) document.getElementById('app').value = a;
+</script>
+</main></body>
+</html>
