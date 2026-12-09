@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traumtage</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1b1f24; --muted:#646b73; --link:#1f5fd1; --border:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111316; --card:#1c1f24; --text:#f1f2f4; --muted:#9aa1aa; --link:#6c9eff; --border:#2c3037; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.05rem; margin:28px 0 6px; }
+  p, li { margin:6px 0; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-top:16px; }
+  a { color:var(--link); }
+  nav { margin-bottom:20px; font-size:.95rem; }
+  label { display:block; font-weight:600; margin:14px 0 4px; }
+  input, select, textarea { box-sizing:border-box; width:100%; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  button { margin-top:18px; width:100%; font:inherit; font-weight:600; color:#fff; background:var(--link); border:0; border-radius:12px; padding:12px; cursor:pointer; }
+</style>
+</head>
+<body><main>
+<nav><a href="../index.html">Übersicht</a></nav>
+<div class="card" style="text-align:center">
+<p class="muted" id="k" style="letter-spacing:2px;font-weight:800;font-size:13px"></p>
+<div id="e" style="font-size:56px;line-height:1.2"></div>
+<h1 id="t" style="margin:4px 0"></h1>
+<p id="d" class="muted"></p>
+<p id="n" style="font-size:40px;font-weight:900;margin:8px 0;color:#d9822b"></p>
+<p id="x"></p>
+<p><a id="open" href="#" style="display:inline-block;background:#f2a65a;color:#fff;font-weight:800;border-radius:14px;padding:12px 20px;text-decoration:none"></a></p>
+<p><a id="store" href="https://apps.apple.com/app/id6845128360"></a></p>
+</div>
+<p class="muted" id="p" style="font-size:13px"></p>
+<script>
+(function () {
+  var en = !/^de/i.test(navigator.language || '');
+  var L = en ? { k: 'INVITATION TO COUNT ALONG', x: 'Someone is counting the days and invites you to count along in Traumtage, in your own dream world, no account needed.', o: 'Open in Traumtage', s: 'Get Traumtage on the App Store', d: 'days to go', t: 'Today!', p: 'The details are only in this link and are not stored anywhere.', bad: 'This invitation link is incomplete.' }
+    : { k: 'EINLADUNG ZUM MITZÄHLEN', x: 'Jemand zählt die Tage bis dahin und lädt dich ein, in Traumtage mitzuzählen: in deiner eigenen Traumwelt, ganz ohne Konto.', o: 'In Traumtage öffnen', s: 'Traumtage im App Store laden', d: 'Tage noch', t: 'Heute!', p: 'Die Angaben stehen nur in diesem Link und werden nirgends gespeichert.', bad: 'Dieser Einladungslink ist unvollständig.' };
+  var $ = function (id) { return document.getElementById(id); };
+  $('k').textContent = L.k; $('o' + 'pen').textContent = L.o; $('store').textContent = L.s; $('p').textContent = L.p;
+  var raw = location.hash.slice(1), j = null;
+  try { j = JSON.parse(decodeURIComponent(raw)); } catch (e) {}
+  if (!j || typeof j.t !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(j.d)) { $('t').textContent = L.bad; $('open').style.display = 'none'; return; }
+  $('e').textContent = typeof j.e === 'string' && j.e.length <= 8 ? j.e : '✨';
+  $('t').textContent = j.t.slice(0, 80);
+  var p = j.d.split('-').map(Number), now = new Date(), day = new Date(p[0], p[1] - 1, p[2]);
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (j.r === 'yearly') { day.setFullYear(today.getFullYear()); if (day < today) day.setFullYear(today.getFullYear() + 1); }
+  if (j.r === 'monthly') { day = new Date(today.getFullYear(), today.getMonth(), p[2]); if (day < today) day.setMonth(day.getMonth() + 1); }
+  var n = Math.round((day - today) / 86400000);
+  $('d').textContent = day.toLocaleDateString(en ? undefined : 'de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('n').textContent = n === 0 ? L.t : n > 0 ? n + ' ' + L.d : '';
+  $('x').textContent = L.x;
+  $('open').href = 'traumtage:///?invite=' + encodeURIComponent(raw);
+})();
+</script>
+</main></body>
+</html>
