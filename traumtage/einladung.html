@@ -46,7 +46,7 @@
   var dec = function (x) { return decodeURIComponent(x.replace(/\+/g, ' ')); };
   try {
     var q = raw.split('~');
-    if (q.length >= 4 && /^\d{8}$/.test(q[1])) j = { t: dec(q[0]), d: q[1].slice(0, 4) + '-' + q[1].slice(4, 6) + '-' + q[1].slice(6), r: { y: 'yearly', m: 'monthly' }[q[2]] || 'none', e: q[4] ? dec(q[4]) : '' };
+    if (q.length >= 4 && /^\d{8}$/.test(q[1])) j = { t: dec(q[0]), d: q[1].slice(0, 4) + '-' + q[1].slice(4, 6) + '-' + q[1].slice(6), r: { y: 'yearly', m: 'monthly', w: 'weekly', b: 'biweekly' }[q[2]] || 'none', e: q[4] ? dec(q[4]) : '' };
     else j = JSON.parse(decodeURIComponent(raw));
   } catch (e) {}
   if (!j || typeof j.t !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(j.d)) { $('t').textContent = L.bad; $('open').style.display = 'none'; return; }
@@ -56,6 +56,7 @@
   var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   if (j.r === 'yearly') { day.setFullYear(today.getFullYear()); if (day < today) day.setFullYear(today.getFullYear() + 1); }
   if (j.r === 'monthly') { day = new Date(today.getFullYear(), today.getMonth(), p[2]); if (day < today) day.setMonth(day.getMonth() + 1); }
+  if (j.r === 'weekly' || j.r === 'biweekly') { var st = j.r === 'weekly' ? 7 : 14; while (day < today) day.setDate(day.getDate() + st); }
   var n = Math.round((day - today) / 86400000);
   $('d').textContent = day.toLocaleDateString(en ? undefined : 'de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('n').textContent = n === 0 ? L.t : n > 0 ? n + ' ' + L.d : '';
